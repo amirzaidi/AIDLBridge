@@ -1,34 +1,40 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+}
 
 android {
-    compileSdkVersion 28
+    namespace = 'amirz.aidlbridge'
+    compileSdk = 37
+    buildToolsVersion = '36.0.0'
+
     defaultConfig {
-        applicationId "amirz.aidlbridge"
-        minSdkVersion 21
-        targetSdkVersion 28
-        versionCode 3
-        versionName "v" + versionCode
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+        applicationId = "amirz.aidlbridge"
+        minSdk = 24
+        targetSdk = 28
+        versionCode = 3
+        versionName = "v" + versionCode
+        testInstrumentationRunner = "android.support.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         optimized {
             initWith debug
-            minifyEnabled true
+            minifyEnabled = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
                     'proguard-rules.pro'
         }
     }
 
+    flavorDimensions = ['default']
     productFlavors {
         aidlbridge {
-            applicationId 'amirz.aidlbridge'
-            flavorDimensions 'default'
+            applicationId = 'amirz.aidlbridge'
+            dimension = 'default'
         }
 
         pixelbridge {
-            applicationId 'com.google.android.apps.nexuslauncher'
-            flavorDimensions 'default'
+            applicationId = 'com.google.android.apps.nexuslauncher'
+            dimension = 'default'
         }
     }
 
@@ -40,12 +46,26 @@ android {
             manifest.srcFile 'src/pixel/AndroidManifest.xml'
         }
     }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        aidl = true
+        buildConfig = true
+    }
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation 'com.squareup.retrofit2:retrofit:2.1.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.1.0'
+    implementation 'androidx.annotation:annotation:1.9.1'
+    // Shizuku: forward Google App binder transactions through the ADB shell process.
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
     testImplementation 'junit:junit:4.12'
     androidTestImplementation 'com.android.support.test:runner:1.0.2'
     androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'

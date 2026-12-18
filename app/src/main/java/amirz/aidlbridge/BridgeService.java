@@ -16,6 +16,12 @@ public class BridgeService extends Service {
     private final Map<Intent, BridgeImpl> mBridges = new HashMap<>();
 
     @Override
+    public void onCreate() {
+        super.onCreate();
+        ShizukuCompat.init();
+    }
+
+    @Override
     public IBinder onBind(Intent intent) {
         Uri caller = intent.getData();
         if (caller != null) {
